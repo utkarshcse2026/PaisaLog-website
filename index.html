@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaisaLog — On-Device Expense &amp; UPI Passbook | Privacy Policy &amp; Docs</title>
+  <meta name="description" content="PaisaLog is a 100% on-device Android expense tracker and digital passbook. Read how it works, features, permissions, Privacy Policy, Data Safety, and Terms of Service." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F5EF;
+      --card: #FFFFFF;
+      --ink: #1C2321;
+      --ink-soft: #5C6662;
+      --line: #E4E0D4;
+      --credit: #1E6B4E;
+      --credit-dark: #15503A;
+      --credit-bg: #E4F1EA;
+      --debit: #A83C3C;
+      --debit-bg: #F7E7E4;
+      --accent: #C97B2D;
+      --accent-bg: #F8EEDD;
+      --chip: #EEEBE0;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, .mono {
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
+
+    /* Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 245, 239, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--credit);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 8px rgba(30, 107, 78, 0.25);
+    }
+    nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+    nav a:hover, nav a.active {
+      background: var(--credit-bg);
+      color: var(--credit);
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 43px,
+          rgba(255, 255, 255, 0.06) 44px
+        ),
+        linear-gradient(135deg, var(--credit) 0%, var(--credit-dark) 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 40px 34px;
+      box-shadow: 0 14px 34px rgba(28, 35, 33, 0.12);
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      color: #DFEDE6;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      color: #DFEDE6;
+      font-size: 1.03rem;
+      max-width: 58ch;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      background: rgba(15, 59, 43, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #F7F5EF;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .passbook-preview {
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+    }
+    .pb-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+    }
+    .pb-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+    .pb-label { font-size: 0.7rem; color: var(--ink-soft); font-weight: 600; letter-spacing: 0.08em; }
+    .pb-amt { font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 1.15rem; margin-top: 2px; }
+    .pb-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      font-size: 0.86rem;
+      border-bottom: 1px dashed var(--line);
+    }
+    .pb-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .pb-cat { font-size: 0.74rem; color: var(--ink-soft); }
+
+    /* Quick Policy Jump Strip */
+    .url-strip {
+      margin-top: 22px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .url-strip-label { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
+    .url-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .url-chip {
+      text-decoration: none;
+      background: var(--chip);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .url-chip:hover { background: var(--credit-bg); color: var(--credit); border-color: var(--credit); }
+
+    /* Sections */
+    section {
+      margin-top: 28px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px;
+      scroll-margin-top: 76px;
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .sec-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--credit);
+      margin-bottom: 4px;
+    }
+    section h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.01em;
+    }
+    .anchor-tag {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+    h3 {
+      font-size: 1.05rem;
+      margin: 22px 0 8px;
+      color: var(--ink);
+    }
+    p { margin: 0 0 12px; color: var(--ink-soft); }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; color: var(--ink-soft); }
+    li { margin-bottom: 7px; }
+    strong { color: var(--ink); }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .mini-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .mini-card h4 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+    .mini-card p {
+      margin: 0;
+      font-size: 0.89rem;
+      line-height: 1.55;
+    }
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--credit);
+      color: #fff;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 14px 0 18px;
+      font-size: 0.92rem;
+    }
+    .callout-green {
+      background: var(--credit-bg);
+      border: 1px solid #C2DEC9;
+      color: #164C37;
+    }
+    .callout-amber {
+      background: var(--accent-bg);
+      border: 1px solid #EAD2B1;
+      color: #6B4115;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      background: var(--bg);
+    }
+
+    .badge-ok {
+      display: inline-block;
+      background: var(--credit-bg);
+      color: var(--credit);
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .badge-no {
+      display: inline-block;
+      background: var(--debit-bg);
+      color: var(--debit);
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .cat-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 16px;
+    }
+    .cat-chip {
+      background: var(--chip);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .sample-box {
+      background: #1C2321;
+      color: #F7F5EF;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.82rem;
+      overflow-x: auto;
+      margin: 10px 0 14px;
+    }
+
+    footer {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px 44px;
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding: 28px 22px; }
+      section { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#overview" class="brand">
+        <span class="brand-mark">₹</span>
+        <span>PaisaLog</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#permissions">Permissions</a>
+        <a href="#privacy-policy">Privacy Policy</a>
+        <a href="#data-safety">Data Safety</a>
+        <a href="#terms">Terms</a>
+        <a href="#support">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero / Overview -->
+    <div id="overview" class="hero">
+      <div>
+        <span class="kicker">Android Finance Utility · com.utkarsh.paisalog</span>
+        <h1>Your 100% On-Device Expense &amp; UPI Passbook</h1>
+        <p>
+          PaisaLog turns your phone into a clean digital passbook. Optionally parse bank &amp; UPI SMS alerts locally on-device, track monthly budgets, inspect daily spending calendars, and back up your ledger — with zero servers, zero ads, and zero tracking.
+        </p>
+        <div class="hero-pills">
+          <span class="pill">100% On-Device SQLite</span>
+          <span class="pill">Optional Bank SMS Auto-Log</span>
+          <span class="pill">No Login · No Cloud · No Ads</span>
+          <span class="pill">Android 7.0 – 16 (API 36)</span>
+        </div>
+      </div>
+
+      <div class="passbook-preview" aria-label="App summary preview">
+        <div class="pb-head">
+          <span>Digital Passbook</span>
+          <span>v1.0.0</span>
+        </div>
+        <div class="pb-stats">
+          <div>
+            <div class="pb-label">SPENT</div>
+            <div class="pb-amt" style="color: var(--debit);">₹14,820.00</div>
+          </div>
+          <div>
+            <div class="pb-label">RECEIVED</div>
+            <div class="pb-amt" style="color: var(--credit);">₹85,000.00</div>
+          </div>
+        </div>
+        <div class="pb-row">
+          <div>
+            <strong>swiggy@icici</strong>
+            <div class="pb-cat">🍜 Food · UPI Auto-logged</div>
+          </div>
+          <span class="mono" style="color: var(--debit); font-weight: 700;">−₹249.00</span>
+        </div>
+        <div class="pb-row">
+          <div>
+            <strong>Blinkit</strong>
+            <div class="pb-cat">🧺 Groceries · Bal ₹12,480.50</div>
+          </div>
+          <span class="mono" style="color: var(--debit); font-weight: 700;">−₹640.00</span>
+        </div>
+        <div class="pb-row">
+          <div>
+            <strong>Salary Credit</strong>
+            <div class="pb-cat">💼 Salary · Verified Ref</div>
+          </div>
+          <span class="mono" style="color: var(--credit); font-weight: 700;">+₹85,000.00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Anchor Links for Play Console Forms -->
+    <div class="url-strip">
+      <span class="url-strip-label">Direct Policy &amp; Verification Sections:</span>
+      <div class="url-links">
+        <a class="url-chip" href="#privacy-policy">Privacy Policy</a>
+        <a class="url-chip" href="#data-safety">Data Safety &amp; Deletion</a>
+        <a class="url-chip" href="#permissions">SMS Permission Disclosure</a>
+        <a class="url-chip" href="#terms">Terms of Service</a>
+        <a class="url-chip" href="#support">App Access &amp; Support</a>
+      </div>
+    </div>
+
+    <!-- How It Works -->
+    <section id="how-it-works">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Architecture &amp; User Flow</div>
+          <h2>How PaisaLog Works</h2>
+        </div>
+        <a class="anchor-tag" href="#how-it-works">#how-it-works</a>
+      </div>
+
+      <div class="grid-3">
+        <div class="mini-card">
+          <div class="step-num">1</div>
+          <h4>Choose Auto or Manual Mode</h4>
+          <p>Start immediately in manual mode with no account sign-up, or tap <strong>Auto-log bank SMS</strong> to view the prominent permission disclosure first.</p>
+        </div>
+        <div class="mini-card">
+          <div class="step-num">2</div>
+          <h4>Strict On-Device SMS Filter</h4>
+          <p>When enabled, PaisaLog scans only recognized bank/UPI sender IDs locally. OTPs, personal chats, offers, mandates, and failed attempts are ignored.</p>
+        </div>
+        <div class="mini-card">
+          <div class="step-num">3</div>
+          <h4>Auto-Categorize &amp; Deduplicate</h4>
+          <p>Extracts amount, debit/credit type, merchant/VPA, account tail, UPI ref ID, and available balance. Deduplicates automatically by UPI reference number.</p>
+        </div>
+        <div class="mini-card">
+          <div class="step-num">4</div>
+          <h4>Passbook Ledger &amp; Budgets</h4>
+          <p>Browse day-grouped entries with search and filters, set per-category monthly budgets, and receive 80% threshold alerts on Home.</p>
+        </div>
+        <div class="mini-card">
+          <div class="step-num">5</div>
+          <h4>Calendar &amp; Spend Projections</h4>
+          <p>Inspect your interactive daily spend heatmap, 6-month comparison bars, daily average spend, and projected month-end total.</p>
+        </div>
+        <div class="mini-card">
+          <div class="step-num">6</div>
+          <h4>Export &amp; Full Backup</h4>
+          <p>Share a UTF-8 CSV ledger for Excel/Google Sheets, or export and restore complete JSON backups (transactions, budgets, merchant rules) anytime.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete Features -->
+    <section id="features">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Everything Inside the App</div>
+          <h2>Complete Feature Breakdown</h2>
+        </div>
+        <a class="anchor-tag" href="#features">#features</a>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h3>Supported Bank &amp; UPI SMS Parsing</h3>
+          <p>Regex-powered offline parser supports transactional alerts from major Indian banks, payment banks, cards, and UPI handles including <strong>HDFC, SBI, ICICI, Axis, Kotak, PNB, Bank of Baroda, IDFC First, Yes Bank, IndusInd, Canara, Union Bank, Federal Bank, Paytm, IOB, RBL, AU Bank, DBS, Citi, HSBC, Amex, Airtel, JioPay, Slice, OneCard, and Jupiter</strong>.</p>
+
+          <h3>Paste SMS &amp; Manual Entries</h3>
+          <p>Tap <strong>+ Add entry or paste SMS</strong> to record cash transactions with a date stepper (Today, Yesterday, or earlier dates) or paste any raw bank SMS directly into the form to extract amount, merchant, account, balance, and reference ID—even if <code>READ_SMS</code> permission is off.</p>
+
+          <h3>12 Built-In Categories + Learned Rules</h3>
+          <div class="cat-list">
+            <span class="cat-chip">🍜 Food</span>
+            <span class="cat-chip">🧺 Groceries</span>
+            <span class="cat-chip">🛺 Transport</span>
+            <span class="cat-chip">🛍️ Shopping</span>
+            <span class="cat-chip">🧾 Bills</span>
+            <span class="cat-chip">🎬 Entertainment</span>
+            <span class="cat-chip">🩺 Health</span>
+            <span class="cat-chip">📚 Education</span>
+            <span class="cat-chip">🔁 Transfer</span>
+            <span class="cat-chip">💼 Salary</span>
+            <span class="cat-chip">🏧 Cash</span>
+            <span class="cat-chip">📌 Other</span>
+          </div>
+          <p>Override any entry's category and tick <em>"Always use this category"</em> to save a case-insensitive merchant rule. Saved rules can be viewed or removed anytime in <strong>Settings</strong>.</p>
+        </div>
+
+        <div>
+          <h3>Monthly Budgets &amp; Interactive Insights</h3>
+          <ul>
+            <li><strong>Per-category limits:</strong> Auto-save monthly budgets in Settings; Home shows warnings once spending reaches 80% or exceeds the limit.</li>
+            <li><strong>Daily spend calendar:</strong> Tap any date on the heatmap to see exact daily spend totals.</li>
+            <li><strong>Month-wise history &amp; projection:</strong> Compare the last 6 months and see your projected month-end spend based on daily average.</li>
+          </ul>
+
+          <h3>Searchable Ledger &amp; Local Notifications</h3>
+          <ul>
+            <li><strong>Ledger tab:</strong> Instant debounced search across merchant, note, and raw SMS, filter chips (Spent / Received / Category), pull-to-refresh, and filtered totals strip.</li>
+            <li><strong>Optional local notifications:</strong> Toggle transaction alerts and a daily 9:00 PM reminder independently, and choose between <strong>Clean (English)</strong> or <strong>Witty (Hinglish)</strong> alert tones.</li>
+          </ul>
+
+          <h3>CSV Export &amp; Full JSON Backup / Restore</h3>
+          <ul>
+            <li><strong>CSV export:</strong> Includes UTF-8 BOM so the <code>₹</code> symbol renders cleanly in Excel and Google Sheets.</li>
+            <li><strong>JSON backup &amp; restore:</strong> Export all transactions, budgets, and merchant rules to a JSON file and restore them on a new phone without duplicates.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Permissions & Play Store Compliance -->
+    <section id="permissions">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Android Permissions &amp; Core Functionality</div>
+          <h2>Permissions Used &amp; Prominent Disclosure</h2>
+        </div>
+        <a class="anchor-tag" href="#permissions">#permissions</a>
+      </div>
+
+      <div class="callout callout-green">
+        <strong>Google Play SMS Policy Alignment:</strong> PaisaLog requests <code>READ_SMS</code> solely for its core advertised feature — <em>SMS-based financial transactions and money management</em> — and displays a prominent in-app disclosure modal with explicit Agree / Decline choices before Android's runtime prompt ever appears.
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Permission / Capability</th>
+            <th>Status</th>
+            <th>Exact Purpose in PaisaLog</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>android.permission.READ_SMS</code></td>
+            <td><span class="badge-ok">Optional · User Consent</span></td>
+            <td>Scans inbox messages locally from bank/UPI sender IDs to auto-log debit/credit transactions. Personal chats, OTPs, failed alerts, mandates, and promos are ignored and never saved.</td>
+          </tr>
+          <tr>
+            <td><code>android.permission.POST_NOTIFICATIONS</code></td>
+            <td><span class="badge-ok">Optional · User Consent</span></td>
+            <td>Displays local on-device notifications when new transactions are logged or for the optional daily 9:00 PM reminder. No push notification servers are used.</td>
+          </tr>
+          <tr>
+            <td><code>RECEIVE_BOOT_COMPLETED</code> / <code>WAKE_LOCK</code></td>
+            <td><span class="badge-ok">Background Sync</span></td>
+            <td>Supports periodic on-device background SMS sync (when enabled by the user) and rescheduling the local daily reminder after reboot.</td>
+          </tr>
+          <tr>
+            <td><code>RECEIVE_SMS</code>, External Storage, Contacts, Location, Camera, Microphone, Overlay</td>
+            <td><span class="badge-no">Explicitly Removed / Not Used</span></td>
+            <td>Stripped from the release AndroidManifest. File export and JSON restore use Android's scoped <code>FileProvider</code> and Document Picker (Storage Access Framework).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Privacy Policy -->
+    <section id="privacy-policy">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Official Legal Notice</div>
+          <h2>Privacy Policy</h2>
+        </div>
+        <a class="anchor-tag" href="#privacy-policy">#privacy-policy</a>
+      </div>
+
+      <p><strong>Effective Date:</strong> December 28, 2026 &nbsp;|&nbsp; <strong>Application:</strong> PaisaLog (<code>com.utkarsh.paisalog</code>) &nbsp;|&nbsp; <strong>Developer:</strong> Utkarsh Aggarwal</p>
+
+      <div class="callout callout-green">
+        <strong>Zero Server Architecture:</strong> PaisaLog operates 100% offline on your device. We do not operate backend servers, user accounts, cloud databases, analytics SDKs, crash telemetry SDKs, or advertising networks.
+      </div>
+
+      <h3>1. Information Processed Locally on Your Device</h3>
+      <ul>
+        <li><strong>Transaction Records:</strong> Expense and income entries you create manually, paste from SMS, or import via auto-logging (amount, debit/credit type, merchant/payee name, category, account last digits, reference ID, available balance, timestamp, optional note, and matched bank SMS text for your verification).</li>
+        <li><strong>Preferences &amp; Rules:</strong> Monthly category budgets, learned merchant-to-category rules, and notification/sync settings stored in the local SQLite database (<code>paisalog.db</code>).</li>
+      </ul>
+
+      <h3>2. How SMS Access (<code>READ_SMS</code>) Works</h3>
+      <ul>
+        <li><strong>Strictly Optional:</strong> You can decline SMS access and use PaisaLog completely via manual entries or the built-in <em>Paste Bank SMS</em> parser.</li>
+        <li><strong>Prominent In-App Disclosure:</strong> Before requesting <code>READ_SMS</code>, PaisaLog displays a clear disclosure detailing what is accessed, what is excluded, and that processing is strictly local.</li>
+        <li><strong>Automated Filtering &amp; Exclusions:</strong> Only messages matching bank/UPI sender patterns and completed transaction keywords are parsed. One-time passwords (OTPs), personal messages, promotional offers, failed/declined transaction notices, credit limit notices, statements, mandates, and UPI collect requests are ignored and never stored.</li>
+        <li><strong>No External Transmission:</strong> No SMS content or parsed financial record is ever uploaded, sold, rented, or shared with the developer or any third party.</li>
+      </ul>
+
+      <h3>3. Backups, Exports &amp; Sharing</h3>
+      <p>When you tap <strong>Export Ledger (CSV)</strong> or <strong>Export Backup (JSON)</strong>, PaisaLog generates a temporary file inside its app cache and invokes Android's system share sheet (<code>ACTION_SEND</code>). Data leaves your device only if and where you explicitly choose to save or send it. Android cloud Auto Backup is explicitly disabled (<code>android:allowBackup="false"</code>) so your unencrypted local ledger is not silently backed up without your action.</p>
+
+      <h3>4. Data Retention &amp; User Deletion Controls</h3>
+      <ul>
+        <li>Your data remains on your phone for as long as you keep it.</li>
+        <li>You can edit or delete any individual transaction, remove any learned merchant rule, or permanently erase all stored transactions, budgets, and rules via <strong>Settings → Delete All App Data</strong>.</li>
+        <li>You can disable SMS auto-logging inside Settings, revoke Android permissions anytime in <strong>Android Settings → Apps → PaisaLog → Permissions</strong>, or uninstall the app to remove its local sandbox completely.</li>
+      </ul>
+
+      <h3>5. Children's Privacy</h3>
+      <p>PaisaLog is a personal finance utility intended for general adult users (18+) and is not directed at children under the age of 13. Because we collect no data, we do not knowingly collect personal information from children.</p>
+
+      <h3>6. Policy Updates &amp; Contact</h3>
+      <p>If we update this Privacy Policy for future app features, the updated policy will be published on this page and inside the app under <strong>Settings → Privacy Policy &amp; Data Safety</strong>. For questions, reach out via the developer contact details listed in the <a href="#support">Support section</a> below.</p>
+    </section>
+
+    <!-- Data Safety Summary -->
+    <section id="data-safety">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Google Play Data Safety Alignment</div>
+          <h2>Data Safety &amp; Deletion Disclosure</h2>
+        </div>
+        <a class="anchor-tag" href="#data-safety">#data-safety</a>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Data Safety Category</th>
+            <th>PaisaLog Status</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Data collected by developer / servers</td>
+            <td><span class="badge-ok">None Collected</span></td>
+            <td>No network transmission of personal, SMS, or financial data occurs.</td>
+          </tr>
+          <tr>
+            <td>Data shared with third parties</td>
+            <td><span class="badge-ok">None Shared</span></td>
+            <td>Zero third-party analytics, ads, or data brokers. User-initiated CSV/JSON exports occur only when the user invokes the Android Share Sheet.</td>
+          </tr>
+          <tr>
+            <td>On-device data deletion mechanism</td>
+            <td><span class="badge-ok">Available In-App</span></td>
+            <td>Delete single entries in <strong>Edit entry → Delete entry</strong> or wipe all local data in <strong>Settings → Delete All App Data</strong>.</td>
+          </tr>
+          <tr>
+            <td>Account required</td>
+            <td><span class="badge-ok">No Account Needed</span></td>
+            <td>No sign-up, login, phone number verification, or cloud profile exists.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Terms of Service -->
+    <section id="terms">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Usage Agreement</div>
+          <h2>Terms of Service</h2>
+        </div>
+        <a class="anchor-tag" href="#terms">#terms</a>
+      </div>
+
+      <p>By installing or using <strong>PaisaLog</strong>, you agree to these Terms of Service.</p>
+      <ol>
+        <li><strong>Scope &amp; License:</strong> PaisaLog is provided as a personal, non-commercial expense tracking and budgeting utility. You retain full ownership of all financial records, notes, and backups you create in the app.</li>
+        <li><strong>No Banking, Payment, or Financial Advice:</strong> PaisaLog is an offline record-keeping ledger only. It is not affiliated with any bank, NPCI, or payment app, does not execute payments or transfers, and does not provide tax, investment, legal, or financial advice.</li>
+        <li><strong>Accuracy of Automated SMS Parsing:</strong> Bank and UPI SMS templates vary across institutions and change over time. While PaisaLog uses tested regex patterns, automated parsing and categorization are provided on an "as-is" basis. Always verify important balances and entries against official bank statements.</li>
+        <li><strong>Backups &amp; Device Loss:</strong> Because all data is stored strictly on your device without cloud servers, uninstalling the app or losing your device without exporting a backup will permanently erase your local ledger. You are responsible for exporting and safeguarding your CSV/JSON backups.</li>
+        <li><strong>Limitation of Liability:</strong> To the maximum extent permitted by applicable law, the developer shall not be liable for any indirect, incidental, or consequential damages, missed alerts due to OS battery restrictions, or data loss arising from use of the app.</li>
+        <li><strong>Updates:</strong> We may release updates to support new Android versions, bank SMS formats, or features. Continued use after an update constitutes acceptance of the updated terms.</li>
+      </ol>
+    </section>
+
+    <!-- Support, Testing & Play Console Verification Info -->
+    <section id="support">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Help, Reviewer Guide &amp; Developer Info</div>
+          <h2>Support, App Access &amp; FAQ</h2>
+        </div>
+        <a class="anchor-tag" href="#support">#support</a>
+      </div>
+
+      <div class="callout callout-amber">
+        <strong>For Google Play App Reviewers (No Login Required):</strong> All app features are immediately accessible without credentials. On devices or emulators without Indian bank SMS in the inbox, you can test the SMS extraction engine directly by tapping <strong>+ Add entry or paste SMS → Paste a bank / UPI SMS to auto-fill</strong> with the sample text below:
+      </div>
+
+      <div class="sample-box">Rs.249.00 debited from A/c XX4521 on 03-07-26 to VPA swiggy@icici (UPI Ref 6178812345). Avl Bal Rs.12,480.50</div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>Technical Specifications</h4>
+          <p>
+            <strong>Package:</strong> <code>com.utkarsh.paisalog</code><br />
+            <strong>Version:</strong> <code>1.0.0</code> (Build <code>3</code>)<br />
+            <strong>Min Android:</strong> Android 7.0 (API 24)<br />
+            <strong>Target Android:</strong> Android 16 (API 36)<br />
+            <strong>Architecture:</strong> Expo SDK 54 / React Native 0.81 (16 KB page-size aligned)
+          </p>
+        </div>
+        <div class="mini-card">
+          <h4>Developer &amp; Support Contact</h4>
+          <p>
+            <strong>Developer:</strong> Utkarsh Aggarwal<br />
+            <strong>Source Repository:</strong> <a href="https://github.com/utkarshcse2026/paisalog" target="_blank" rel="noopener noreferrer">github.com/utkarshcse2026/paisalog</a><br />
+            <strong>Bug Reports / Issues:</strong> <a href="https://github.com/utkarshcse2026/paisalog/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a><br />
+            <strong>Play Store Support:</strong> Available via the Developer Contact email listed on the Google Play Store app page.
+          </p>
+        </div>
+      </div>
+
+      <h3>Frequently Asked Questions</h3>
+      <ul>
+        <li><strong>Does PaisaLog work if I deny SMS permission?</strong> Yes. You can log entries manually with the date stepper, paste individual bank SMS text, set monthly budgets, view Insights, and export/restore backups.</li>
+        <li><strong>Will background sync work when the app is closed?</strong> Android schedules periodic background fetch tasks (typically ~15+ minutes depending on OS battery optimization). Opening or pulling down on Home/Ledger also performs an immediate inbox scan.</li>
+        <li><strong>How do I move my data to a new phone?</strong> Open <strong>Settings → Export Backup (JSON)</strong>, save the file to Drive/storage, install PaisaLog on your new phone, and tap <strong>Settings → Restore Backup</strong>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 PaisaLog · Utkarsh Aggarwal · 100% On-Device Expense Passbook</span>
+    <span><a href="#privacy-policy" style="color: inherit;">Privacy Policy</a> · <a href="#terms" style="color: inherit;">Terms</a> · <a href="#data-safety" style="color: inherit;">Data Safety</a></span>
+  </footer>
+
+  <script>
+    // Lightweight active nav link highlighter on scroll
+    const links = Array.from(document.querySelectorAll("header nav a"));
+    const sections = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    const updateActive = () => {
+      const y = window.scrollY + 110;
+      let current = sections[0];
+      for (const s of sections) {
+        if (s.offsetTop <= y) current = s;
+      }
+      for (const a of links) {
+        a.classList.toggle("active", current && a.getAttribute("href") === "#" + current.id);
+      }
+    };
+    window.addEventListener("scroll", updateActive, { passive: true });
+    updateActive();
+  </script>
+</body>
+</html>
