@@ -3,846 +3,475 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PaisaLog — On-Device Expense &amp; UPI Passbook | Privacy Policy &amp; Docs</title>
-  <meta name="description" content="PaisaLog is a 100% on-device Android expense tracker and digital passbook. Read how it works, features, permissions, Privacy Policy, Data Safety, and Terms of Service." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Utkarsh Creations — Games, Apps &amp; Updates</title>
+  <meta name="description" content="Official hub for Utkarsh Agrawal's Android games and apps — Auto Rush 3D, Vibe Arcade, PaisaLog, release updates, and privacy policies." />
   <style>
     :root {
-      --bg: #F7F5EF;
-      --card: #FFFFFF;
-      --ink: #1C2321;
-      --ink-soft: #5C6662;
-      --line: #E4E0D4;
-      --credit: #1E6B4E;
-      --credit-dark: #15503A;
-      --credit-bg: #E4F1EA;
-      --debit: #A83C3C;
-      --debit-bg: #F7E7E4;
-      --accent: #C97B2D;
-      --accent-bg: #F8EEDD;
-      --chip: #EEEBE0;
-      --radius: 16px;
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162038;
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #facc15;
+      --green: #4ade80;
+      --cyan: #22d3ee;
+      --rose: #fb7185;
     }
-
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 18% 0%, #132145 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
     }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
-    code, .mono {
-      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.9em;
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(7, 11, 20, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-
-    /* Sticky Header */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(247, 245, 239, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0; gap: 14px; flex-wrap: wrap;
     }
-    .topbar-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 1.1rem;
-      letter-spacing: -0.01em;
-    }
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: var(--credit);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 1.1rem;
-      box-shadow: 0 2px 8px rgba(30, 107, 78, 0.25);
-    }
-    nav {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    nav a {
-      text-decoration: none;
-      color: var(--ink-soft);
-      font-size: 0.88rem;
-      font-weight: 500;
-      padding: 6px 11px;
-      border-radius: 999px;
-      transition: all 0.15s ease;
-    }
-    nav a:hover, nav a.active {
-      background: var(--credit-bg);
-      color: var(--credit);
-    }
-
-    /* Layout */
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 28px 20px 64px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.15rem; letter-spacing: 0.6px; color: var(--gold); }
+    .navLinks { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 0.92rem; font-weight: 700; }
+    .navLinks a { color: var(--muted); }
+    .navLinks a:hover { color: var(--text); text-decoration: none; }
 
     /* Hero */
-    .hero {
-      background:
-        repeating-linear-gradient(
-          to bottom,
-          transparent 0px,
-          transparent 43px,
-          rgba(255, 255, 255, 0.06) 44px
-        ),
-        linear-gradient(135deg, var(--credit) 0%, var(--credit-dark) 100%);
-      color: #FFFFFF;
-      border-radius: 22px;
-      padding: 40px 34px;
-      box-shadow: 0 14px 34px rgba(28, 35, 33, 0.12);
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 28px;
-      align-items: center;
-    }
+    .hero { padding: 54px 0 36px; text-align: center; }
     .kicker {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 5px 12px;
-      border-radius: 999px;
-      color: #DFEDE6;
-      margin-bottom: 12px;
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--cyan); font-size: 0.8rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 14px;
     }
     .hero h1 {
-      margin: 0 0 12px;
-      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-    }
-    .hero p {
-      margin: 0 0 20px;
-      color: #DFEDE6;
-      font-size: 1.03rem;
-      max-width: 58ch;
-    }
-    .hero-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .pill {
-      background: rgba(15, 59, 43, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #F7F5EF;
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-    .passbook-preview {
-      background: var(--bg);
-      color: var(--ink);
-      border-radius: 16px;
-      padding: 20px;
-      border: 1px solid var(--line);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
-    }
-    .pb-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
+      font-size: clamp(2rem, 4.6vw, 3.3rem); font-weight: 900; letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #facc15, #4ade80, #22d3ee);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
       margin-bottom: 12px;
     }
-    .pb-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 12px;
+    .hero p { max-width: 650px; margin: 0 auto 24px; color: var(--muted); font-size: 1.05rem; }
+    .heroBtns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px;
+      font-weight: 800; font-size: 0.92rem; cursor: pointer; border: 1px solid var(--border);
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .pb-label { font-size: 0.7rem; color: var(--ink-soft); font-weight: 600; letter-spacing: 0.08em; }
-    .pb-amt { font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 1.15rem; margin-top: 2px; }
-    .pb-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 7px 0;
-      font-size: 0.86rem;
-      border-bottom: 1px dashed var(--line);
-    }
-    .pb-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .pb-cat { font-size: 0.74rem; color: var(--ink-soft); }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btnPrimary { background: var(--green); color: #052e16; border-color: #bbf7d0; }
+    .btnGhost { background: var(--surface); color: var(--text); }
 
-    /* Quick Policy Jump Strip */
-    .url-strip {
-      margin-top: 22px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+    /* Section Headings */
+    section { padding: 34px 0; }
+    .secHead {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 20px;
     }
-    .url-strip-label { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
-    .url-links { display: flex; flex-wrap: wrap; gap: 8px; }
-    .url-chip {
-      text-decoration: none;
-      background: var(--chip);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-    .url-chip:hover { background: var(--credit-bg); color: var(--credit); border-color: var(--credit); }
+    .secHead h2 { font-size: 1.55rem; font-weight: 900; }
+    .secHead p { color: var(--muted); font-size: 0.92rem; }
 
-    /* Sections */
-    section {
-      margin-top: 28px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 28px;
-      scroll-margin-top: 76px;
+    /* Filters */
+    .filterBar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 999px; padding: 7px 14px; font-size: 0.84rem; font-weight: 800; cursor: pointer;
     }
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 14px;
-      margin-bottom: 20px;
-    }
-    .sec-kicker {
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--credit);
-      margin-bottom: 4px;
-    }
-    section h2 {
-      margin: 0;
-      font-size: 1.45rem;
-      letter-spacing: -0.01em;
-    }
-    .anchor-tag {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.78rem;
-      color: var(--ink-soft);
-      background: var(--bg);
-      border: 1px solid var(--line);
-      padding: 4px 10px;
-      border-radius: 8px;
-      text-decoration: none;
-    }
-    h3 {
-      font-size: 1.05rem;
-      margin: 22px 0 8px;
-      color: var(--ink);
-    }
-    p { margin: 0 0 12px; color: var(--ink-soft); }
-    ul, ol { margin: 0 0 14px; padding-left: 20px; color: var(--ink-soft); }
-    li { margin-bottom: 7px; }
-    strong { color: var(--ink); }
+    .chip.active { background: rgba(250, 204, 21, 0.16); color: var(--gold); border-color: rgba(250, 204, 21, 0.5); }
 
-    /* Grids & Cards */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
+    /* Creations Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 22px; display: flex; flex-direction: column; gap: 12px; cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
+    .card:hover {
+      transform: translateY(-3px); border-color: rgba(250, 204, 21, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
-    .mini-card {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 18px;
+    .cardTop { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .appEmoji {
+      width: 52px; height: 52px; border-radius: 14px; background: var(--surface-2);
+      display: flex; align-items: center; justify-content: center; font-size: 28px;
+      border: 1px solid var(--border);
     }
-    .mini-card h4 {
-      margin: 0 0 6px;
-      font-size: 0.98rem;
-      color: var(--ink);
+    .badge {
+      font-size: 0.72rem; font-weight: 900; letter-spacing: 0.6px; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(74, 222, 128, 0.14); color: var(--green); border: 1px solid rgba(74, 222, 128, 0.35);
     }
-    .mini-card p {
-      margin: 0;
-      font-size: 0.89rem;
-      line-height: 1.55;
-    }
-    .step-num {
-      display: inline-grid;
-      place-items: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: var(--credit);
-      color: #fff;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 10px;
+    .card h3 { font-size: 1.25rem; font-weight: 900; color: var(--text); }
+    .pkg { font-family: ui-monospace, monospace; font-size: 0.78rem; color: var(--cyan); }
+    .cardDesc { color: var(--muted); font-size: 0.92rem; flex: 1; }
+    .cardFooter {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.84rem; font-weight: 800; color: var(--gold);
     }
 
-    /* Callouts */
-    .callout {
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin: 14px 0 18px;
-      font-size: 0.92rem;
+    /* Updates Timeline */
+    .updatesList { display: grid; gap: 12px; }
+    .updateItem {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px 20px; display: flex; flex-direction: column; gap: 6px;
     }
-    .callout-green {
-      background: var(--credit-bg);
-      border: 1px solid #C2DEC9;
-      color: #164C37;
-    }
-    .callout-amber {
-      background: var(--accent-bg);
-      border: 1px solid #EAD2B1;
-      color: #6B4115;
-    }
+    .updateMeta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 0.8rem; font-weight: 800; color: var(--cyan); }
+    .updateItem h3 { font-size: 1.05rem; font-weight: 800; }
+    .updateItem p { color: var(--muted); font-size: 0.9rem; }
 
-    /* Tables */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 12px 0 16px;
-      font-size: 0.9rem;
+    /* Static Privacy Policies (Crawlable by Google Play Console) */
+    .policyCard {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 22px; margin-bottom: 16px;
     }
-    th, td {
-      text-align: left;
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-    }
-    th {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-soft);
-      background: var(--bg);
-    }
+    .policyCard h3 { color: var(--gold); font-size: 1.2rem; font-weight: 900; margin-bottom: 6px; }
+    .policyMeta { font-size: 0.84rem; color: var(--cyan); font-weight: 700; margin-bottom: 12px; }
+    .policyCard ul { padding-left: 20px; color: #cbd5e1; font-size: 0.92rem; display: grid; gap: 6px; }
 
-    .badge-ok {
-      display: inline-block;
-      background: var(--credit-bg);
-      color: var(--credit);
-      font-weight: 700;
-      font-size: 0.76rem;
-      padding: 2px 8px;
-      border-radius: 999px;
+    /* Modal */
+    .modalBackdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(4, 8, 16, 0.82);
+      display: flex; align-items: center; justify-content: center; padding: 18px;
+      backdrop-filter: blur(6px);
     }
-    .badge-no {
-      display: inline-block;
-      background: var(--debit-bg);
-      color: var(--debit);
-      font-weight: 700;
-      font-size: 0.76rem;
-      padding: 2px 8px;
-      border-radius: 999px;
+    .modalBackdrop.hidden { display: none; }
+    .modal {
+      width: 100%; max-width: 660px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface); border: 1.5px solid rgba(250, 204, 21, 0.45);
+      border-radius: 22px; padding: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
-
-    .cat-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 10px 0 16px;
+    .modalTop { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+    .closeBtn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 14px; font-weight: 900; cursor: pointer;
     }
-    .cat-chip {
-      background: var(--chip);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.84rem;
-      font-weight: 500;
+    .detailGrid { display: grid; gap: 12px; }
+    .detailBox { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .detailBox h4 { color: var(--gold); font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 6px; }
+    .detailBox p, .detailBox li { color: #cbd5e1; font-size: 0.9rem; }
+    .detailBox ul { padding-left: 18px; display: grid; gap: 4px; }
+    .urlPill {
+      display: block; word-break: break-all; margin-top: 6px;
+      font-family: ui-monospace, monospace; font-size: 0.8rem; color: var(--cyan);
+      background: rgba(7, 11, 20, 0.75); padding: 8px 10px; border-radius: 8px;
     }
-
-    .sample-box {
-      background: #1C2321;
-      color: #F7F5EF;
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.82rem;
-      overflow-x: auto;
-      margin: 10px 0 14px;
-    }
+    .modalActions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
 
     footer {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 20px 44px;
-      color: var(--ink-soft);
-      font-size: 0.85rem;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    @media (max-width: 820px) {
-      .hero { grid-template-columns: 1fr; padding: 28px 22px; }
-      section { padding: 22px 18px; }
+      border-top: 1px solid var(--border); padding: 26px 0 40px; text-align: center;
+      color: var(--muted); font-size: 0.86rem;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="#overview" class="brand">
-        <span class="brand-mark">₹</span>
-        <span>PaisaLog</span>
-      </a>
-      <nav aria-label="Primary navigation">
-        <a href="#how-it-works">How It Works</a>
-        <a href="#features">Features</a>
-        <a href="#permissions">Permissions</a>
-        <a href="#privacy-policy">Privacy Policy</a>
-        <a href="#data-safety">Data Safety</a>
-        <a href="#terms">Terms</a>
-        <a href="#support">Support</a>
+  <header>
+    <div class="container nav">
+      <div class="brand">🎮 Utkarsh Creations</div>
+      <nav class="navLinks">
+        <a href="#creations">My Creations</a>
+        <a href="#updates">Game Updates</a>
+        <a href="#privacy">Privacy Policies</a>
+        <a href="https://github.com/utkarshcse2026/VibeArcadeApp" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- Hero / Overview -->
-    <div id="overview" class="hero">
-      <div>
-        <span class="kicker">Android Finance Utility · com.utkarsh.paisalog</span>
-        <h1>Your 100% On-Device Expense &amp; UPI Passbook</h1>
-        <p>
-          PaisaLog turns your phone into a clean digital passbook. Optionally parse bank &amp; UPI SMS alerts locally on-device, track monthly budgets, inspect daily spending calendars, and back up your ledger — with zero servers, zero ads, and zero tracking.
-        </p>
-        <div class="hero-pills">
-          <span class="pill">100% On-Device SQLite</span>
-          <span class="pill">Optional Bank SMS Auto-Log</span>
-          <span class="pill">No Login · No Cloud · No Ads</span>
-          <span class="pill">Android 7.0 – 16 (API 36)</span>
-        </div>
-      </div>
-
-      <div class="passbook-preview" aria-label="App summary preview">
-        <div class="pb-head">
-          <span>Digital Passbook</span>
-          <span>v1.0.0</span>
-        </div>
-        <div class="pb-stats">
-          <div>
-            <div class="pb-label">SPENT</div>
-            <div class="pb-amt" style="color: var(--debit);">₹14,820.00</div>
-          </div>
-          <div>
-            <div class="pb-label">RECEIVED</div>
-            <div class="pb-amt" style="color: var(--credit);">₹85,000.00</div>
-          </div>
-        </div>
-        <div class="pb-row">
-          <div>
-            <strong>swiggy@icici</strong>
-            <div class="pb-cat">🍜 Food · UPI Auto-logged</div>
-          </div>
-          <span class="mono" style="color: var(--debit); font-weight: 700;">−₹249.00</span>
-        </div>
-        <div class="pb-row">
-          <div>
-            <strong>Blinkit</strong>
-            <div class="pb-cat">🧺 Groceries · Bal ₹12,480.50</div>
-          </div>
-          <span class="mono" style="color: var(--debit); font-weight: 700;">−₹640.00</span>
-        </div>
-        <div class="pb-row">
-          <div>
-            <strong>Salary Credit</strong>
-            <div class="pb-cat">💼 Salary · Verified Ref</div>
-          </div>
-          <span class="mono" style="color: var(--credit); font-weight: 700;">+₹85,000.00</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Quick Anchor Links for Play Console Forms -->
-    <div class="url-strip">
-      <span class="url-strip-label">Direct Policy &amp; Verification Sections:</span>
-      <div class="url-links">
-        <a class="url-chip" href="#privacy-policy">Privacy Policy</a>
-        <a class="url-chip" href="#data-safety">Data Safety &amp; Deletion</a>
-        <a class="url-chip" href="#permissions">SMS Permission Disclosure</a>
-        <a class="url-chip" href="#terms">Terms of Service</a>
-        <a class="url-chip" href="#support">App Access &amp; Support</a>
-      </div>
-    </div>
-
-    <!-- How It Works -->
-    <section id="how-it-works">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">Architecture &amp; User Flow</div>
-          <h2>How PaisaLog Works</h2>
-        </div>
-        <a class="anchor-tag" href="#how-it-works">#how-it-works</a>
-      </div>
-
-      <div class="grid-3">
-        <div class="mini-card">
-          <div class="step-num">1</div>
-          <h4>Choose Auto or Manual Mode</h4>
-          <p>Start immediately in manual mode with no account sign-up, or tap <strong>Auto-log bank SMS</strong> to view the prominent permission disclosure first.</p>
-        </div>
-        <div class="mini-card">
-          <div class="step-num">2</div>
-          <h4>Strict On-Device SMS Filter</h4>
-          <p>When enabled, PaisaLog scans only recognized bank/UPI sender IDs locally. OTPs, personal chats, offers, mandates, and failed attempts are ignored.</p>
-        </div>
-        <div class="mini-card">
-          <div class="step-num">3</div>
-          <h4>Auto-Categorize &amp; Deduplicate</h4>
-          <p>Extracts amount, debit/credit type, merchant/VPA, account tail, UPI ref ID, and available balance. Deduplicates automatically by UPI reference number.</p>
-        </div>
-        <div class="mini-card">
-          <div class="step-num">4</div>
-          <h4>Passbook Ledger &amp; Budgets</h4>
-          <p>Browse day-grouped entries with search and filters, set per-category monthly budgets, and receive 80% threshold alerts on Home.</p>
-        </div>
-        <div class="mini-card">
-          <div class="step-num">5</div>
-          <h4>Calendar &amp; Spend Projections</h4>
-          <p>Inspect your interactive daily spend heatmap, 6-month comparison bars, daily average spend, and projected month-end total.</p>
-        </div>
-        <div class="mini-card">
-          <div class="step-num">6</div>
-          <h4>Export &amp; Full Backup</h4>
-          <p>Share a UTF-8 CSV ledger for Excel/Google Sheets, or export and restore complete JSON backups (transactions, budgets, merchant rules) anytime.</p>
-        </div>
+    <section class="hero">
+      <span class="kicker">Indie Mobile Games &amp; Android Apps</span>
+      <h1>My Creations &amp; Release Hub</h1>
+      <p>Explore playable builds, release notes, features, app links, and official privacy policies for every game and Android app created by Utkarsh Agrawal.</p>
+      <div class="heroBtns">
+        <a class="btn btnPrimary" href="#creations">Browse My Creations</a>
+        <a class="btn btnGhost" href="#autorush3d-privacy">Auto Rush 3D Privacy Policy</a>
       </div>
     </section>
 
-    <!-- Complete Features -->
-    <section id="features">
-      <div class="sec-head">
+    <section id="creations">
+      <div class="secHead">
         <div>
-          <div class="sec-kicker">Everything Inside the App</div>
-          <h2>Complete Feature Breakdown</h2>
+          <h2>My Creations</h2>
+          <p>Click any application card to view full details, features, links, and its privacy policy.</p>
         </div>
-        <a class="anchor-tag" href="#features">#features</a>
+        <div class="filterBar">
+          <button class="chip active" data-filter="all" type="button">All (3)</button>
+          <button class="chip" data-filter="game" type="button">Games (2)</button>
+          <button class="chip" data-filter="app" type="button">Apps (1)</button>
+        </div>
       </div>
+      <div class="grid" id="creationsGrid"></div>
+    </section>
 
-      <div class="grid-2">
+    <section id="updates">
+      <div class="secHead">
         <div>
-          <h3>Supported Bank &amp; UPI SMS Parsing</h3>
-          <p>Regex-powered offline parser supports transactional alerts from major Indian banks, payment banks, cards, and UPI handles including <strong>HDFC, SBI, ICICI, Axis, Kotak, PNB, Bank of Baroda, IDFC First, Yes Bank, IndusInd, Canara, Union Bank, Federal Bank, Paytm, IOB, RBL, AU Bank, DBS, Citi, HSBC, Amex, Airtel, JioPay, Slice, OneCard, and Jupiter</strong>.</p>
-
-          <h3>Paste SMS &amp; Manual Entries</h3>
-          <p>Tap <strong>+ Add entry or paste SMS</strong> to record cash transactions with a date stepper (Today, Yesterday, or earlier dates) or paste any raw bank SMS directly into the form to extract amount, merchant, account, balance, and reference ID—even if <code>READ_SMS</code> permission is off.</p>
-
-          <h3>12 Built-In Categories + Learned Rules</h3>
-          <div class="cat-list">
-            <span class="cat-chip">🍜 Food</span>
-            <span class="cat-chip">🧺 Groceries</span>
-            <span class="cat-chip">🛺 Transport</span>
-            <span class="cat-chip">🛍️ Shopping</span>
-            <span class="cat-chip">🧾 Bills</span>
-            <span class="cat-chip">🎬 Entertainment</span>
-            <span class="cat-chip">🩺 Health</span>
-            <span class="cat-chip">📚 Education</span>
-            <span class="cat-chip">🔁 Transfer</span>
-            <span class="cat-chip">💼 Salary</span>
-            <span class="cat-chip">🏧 Cash</span>
-            <span class="cat-chip">📌 Other</span>
-          </div>
-          <p>Override any entry's category and tick <em>"Always use this category"</em> to save a case-insensitive merchant rule. Saved rules can be viewed or removed anytime in <strong>Settings</strong>.</p>
+          <h2>Latest Updates &amp; Changelogs</h2>
+          <p>Recent builds, improvements, and Play Store milestones.</p>
         </div>
-
-        <div>
-          <h3>Monthly Budgets &amp; Interactive Insights</h3>
-          <ul>
-            <li><strong>Per-category limits:</strong> Auto-save monthly budgets in Settings; Home shows warnings once spending reaches 80% or exceeds the limit.</li>
-            <li><strong>Daily spend calendar:</strong> Tap any date on the heatmap to see exact daily spend totals.</li>
-            <li><strong>Month-wise history &amp; projection:</strong> Compare the last 6 months and see your projected month-end spend based on daily average.</li>
-          </ul>
-
-          <h3>Searchable Ledger &amp; Local Notifications</h3>
-          <ul>
-            <li><strong>Ledger tab:</strong> Instant debounced search across merchant, note, and raw SMS, filter chips (Spent / Received / Category), pull-to-refresh, and filtered totals strip.</li>
-            <li><strong>Optional local notifications:</strong> Toggle transaction alerts and a daily 9:00 PM reminder independently, and choose between <strong>Clean (English)</strong> or <strong>Witty (Hinglish)</strong> alert tones.</li>
-          </ul>
-
-          <h3>CSV Export &amp; Full JSON Backup / Restore</h3>
-          <ul>
-            <li><strong>CSV export:</strong> Includes UTF-8 BOM so the <code>₹</code> symbol renders cleanly in Excel and Google Sheets.</li>
-            <li><strong>JSON backup &amp; restore:</strong> Export all transactions, budgets, and merchant rules to a JSON file and restore them on a new phone without duplicates.</li>
-          </ul>
-        </div>
+      </div>
+      <div class="updatesList">
+        <article class="updateItem">
+          <div class="updateMeta"><span>Dec 31, 2026</span><span>AUTO RUSH 3D · v1.4.0 (Build 5)</span></div>
+          <h3>Curved S-Roads, Hill-Climb Style Stages, Fuel &amp; 60 FPS Pipeline</h3>
+          <p>Added 256m winding curved tracks across Neon Bazaar, Coastal Highway, and Heritage Old Town; progressive 800m / 1,500m / 2,400m+ stages; Fuel meter with jerrycan pickups; 5 unlockable &amp; purchasable rides; 4-part Garage Tuning; Gas/Reverse Pedals, Steering Wheel &amp; Tilt steering; and a dedicated Fast 60 FPS pipeline.</p>
+        </article>
+        <article class="updateItem">
+          <div class="updateMeta"><span>Dec 30, 2026</span><span>VIBE ARCADE · v1.0.0</span></div>
+          <h3>Standalone Arcade Hub &amp; LAN Mini-Games</h3>
+          <p>Separated Auto Rush 3D into its own standalone app while keeping Vibe Arcade focused on fast 2D arcade challenges, achievements, and multiplayer mini-games.</p>
+        </article>
+        <article class="updateItem">
+          <div class="updateMeta"><span>Dec 2026</span><span>PAISALOG · v1.0.2 (Build 5)</span></div>
+          <h3>Offline Expense &amp; SMS Transaction Ledger</h3>
+          <p>Added production release hardening, dark/light ledger UI polish, and clean local backup support with zero external tracking.</p>
+        </article>
       </div>
     </section>
 
-    <!-- Permissions & Play Store Compliance -->
-    <section id="permissions">
-      <div class="sec-head">
+    <!-- Static crawlable privacy policies for Google Play Console & direct anchor URLs -->
+    <section id="privacy">
+      <div class="secHead">
         <div>
-          <div class="sec-kicker">Android Permissions &amp; Core Functionality</div>
-          <h2>Permissions Used &amp; Prominent Disclosure</h2>
-        </div>
-        <a class="anchor-tag" href="#permissions">#permissions</a>
-      </div>
-
-      <div class="callout callout-green">
-        <strong>Google Play SMS Policy Alignment:</strong> PaisaLog requests <code>READ_SMS</code> solely for its core advertised feature — <em>SMS-based financial transactions and money management</em> — and displays a prominent in-app disclosure modal with explicit Agree / Decline choices before Android's runtime prompt ever appears.
-      </div>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Permission / Capability</th>
-            <th>Status</th>
-            <th>Exact Purpose in PaisaLog</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code>android.permission.READ_SMS</code></td>
-            <td><span class="badge-ok">Optional · User Consent</span></td>
-            <td>Scans inbox messages locally from bank/UPI sender IDs to auto-log debit/credit transactions. Personal chats, OTPs, failed alerts, mandates, and promos are ignored and never saved.</td>
-          </tr>
-          <tr>
-            <td><code>android.permission.POST_NOTIFICATIONS</code></td>
-            <td><span class="badge-ok">Optional · User Consent</span></td>
-            <td>Displays local on-device notifications when new transactions are logged or for the optional daily 9:00 PM reminder. No push notification servers are used.</td>
-          </tr>
-          <tr>
-            <td><code>RECEIVE_BOOT_COMPLETED</code> / <code>WAKE_LOCK</code></td>
-            <td><span class="badge-ok">Background Sync</span></td>
-            <td>Supports periodic on-device background SMS sync (when enabled by the user) and rescheduling the local daily reminder after reboot.</td>
-          </tr>
-          <tr>
-            <td><code>RECEIVE_SMS</code>, External Storage, Contacts, Location, Camera, Microphone, Overlay</td>
-            <td><span class="badge-no">Explicitly Removed / Not Used</span></td>
-            <td>Stripped from the release AndroidManifest. File export and JSON restore use Android's scoped <code>FileProvider</code> and Document Picker (Storage Access Framework).</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- Privacy Policy -->
-    <section id="privacy-policy">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">Official Legal Notice</div>
-          <h2>Privacy Policy</h2>
-        </div>
-        <a class="anchor-tag" href="#privacy-policy">#privacy-policy</a>
-      </div>
-
-      <p><strong>Effective Date:</strong> December 28, 2026 &nbsp;|&nbsp; <strong>Application:</strong> PaisaLog (<code>com.utkarsh.paisalog</code>) &nbsp;|&nbsp; <strong>Developer:</strong> Utkarsh Aggarwal</p>
-
-      <div class="callout callout-green">
-        <strong>Zero Server Architecture:</strong> PaisaLog operates 100% offline on your device. We do not operate backend servers, user accounts, cloud databases, analytics SDKs, crash telemetry SDKs, or advertising networks.
-      </div>
-
-      <h3>1. Information Processed Locally on Your Device</h3>
-      <ul>
-        <li><strong>Transaction Records:</strong> Expense and income entries you create manually, paste from SMS, or import via auto-logging (amount, debit/credit type, merchant/payee name, category, account last digits, reference ID, available balance, timestamp, optional note, and matched bank SMS text for your verification).</li>
-        <li><strong>Preferences &amp; Rules:</strong> Monthly category budgets, learned merchant-to-category rules, and notification/sync settings stored in the local SQLite database (<code>paisalog.db</code>).</li>
-      </ul>
-
-      <h3>2. How SMS Access (<code>READ_SMS</code>) Works</h3>
-      <ul>
-        <li><strong>Strictly Optional:</strong> You can decline SMS access and use PaisaLog completely via manual entries or the built-in <em>Paste Bank SMS</em> parser.</li>
-        <li><strong>Prominent In-App Disclosure:</strong> Before requesting <code>READ_SMS</code>, PaisaLog displays a clear disclosure detailing what is accessed, what is excluded, and that processing is strictly local.</li>
-        <li><strong>Automated Filtering &amp; Exclusions:</strong> Only messages matching bank/UPI sender patterns and completed transaction keywords are parsed. One-time passwords (OTPs), personal messages, promotional offers, failed/declined transaction notices, credit limit notices, statements, mandates, and UPI collect requests are ignored and never stored.</li>
-        <li><strong>No External Transmission:</strong> No SMS content or parsed financial record is ever uploaded, sold, rented, or shared with the developer or any third party.</li>
-      </ul>
-
-      <h3>3. Backups, Exports &amp; Sharing</h3>
-      <p>When you tap <strong>Export Ledger (CSV)</strong> or <strong>Export Backup (JSON)</strong>, PaisaLog generates a temporary file inside its app cache and invokes Android's system share sheet (<code>ACTION_SEND</code>). Data leaves your device only if and where you explicitly choose to save or send it. Android cloud Auto Backup is explicitly disabled (<code>android:allowBackup="false"</code>) so your unencrypted local ledger is not silently backed up without your action.</p>
-
-      <h3>4. Data Retention &amp; User Deletion Controls</h3>
-      <ul>
-        <li>Your data remains on your phone for as long as you keep it.</li>
-        <li>You can edit or delete any individual transaction, remove any learned merchant rule, or permanently erase all stored transactions, budgets, and rules via <strong>Settings → Delete All App Data</strong>.</li>
-        <li>You can disable SMS auto-logging inside Settings, revoke Android permissions anytime in <strong>Android Settings → Apps → PaisaLog → Permissions</strong>, or uninstall the app to remove its local sandbox completely.</li>
-      </ul>
-
-      <h3>5. Children's Privacy</h3>
-      <p>PaisaLog is a personal finance utility intended for general adult users (18+) and is not directed at children under the age of 13. Because we collect no data, we do not knowingly collect personal information from children.</p>
-
-      <h3>6. Policy Updates &amp; Contact</h3>
-      <p>If we update this Privacy Policy for future app features, the updated policy will be published on this page and inside the app under <strong>Settings → Privacy Policy &amp; Data Safety</strong>. For questions, reach out via the developer contact details listed in the <a href="#support">Support section</a> below.</p>
-    </section>
-
-    <!-- Data Safety Summary -->
-    <section id="data-safety">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">Google Play Data Safety Alignment</div>
-          <h2>Data Safety &amp; Deletion Disclosure</h2>
-        </div>
-        <a class="anchor-tag" href="#data-safety">#data-safety</a>
-      </div>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Data Safety Category</th>
-            <th>PaisaLog Status</th>
-            <th>Details</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Data collected by developer / servers</td>
-            <td><span class="badge-ok">None Collected</span></td>
-            <td>No network transmission of personal, SMS, or financial data occurs.</td>
-          </tr>
-          <tr>
-            <td>Data shared with third parties</td>
-            <td><span class="badge-ok">None Shared</span></td>
-            <td>Zero third-party analytics, ads, or data brokers. User-initiated CSV/JSON exports occur only when the user invokes the Android Share Sheet.</td>
-          </tr>
-          <tr>
-            <td>On-device data deletion mechanism</td>
-            <td><span class="badge-ok">Available In-App</span></td>
-            <td>Delete single entries in <strong>Edit entry → Delete entry</strong> or wipe all local data in <strong>Settings → Delete All App Data</strong>.</td>
-          </tr>
-          <tr>
-            <td>Account required</td>
-            <td><span class="badge-ok">No Account Needed</span></td>
-            <td>No sign-up, login, phone number verification, or cloud profile exists.</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- Terms of Service -->
-    <section id="terms">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">Usage Agreement</div>
-          <h2>Terms of Service</h2>
-        </div>
-        <a class="anchor-tag" href="#terms">#terms</a>
-      </div>
-
-      <p>By installing or using <strong>PaisaLog</strong>, you agree to these Terms of Service.</p>
-      <ol>
-        <li><strong>Scope &amp; License:</strong> PaisaLog is provided as a personal, non-commercial expense tracking and budgeting utility. You retain full ownership of all financial records, notes, and backups you create in the app.</li>
-        <li><strong>No Banking, Payment, or Financial Advice:</strong> PaisaLog is an offline record-keeping ledger only. It is not affiliated with any bank, NPCI, or payment app, does not execute payments or transfers, and does not provide tax, investment, legal, or financial advice.</li>
-        <li><strong>Accuracy of Automated SMS Parsing:</strong> Bank and UPI SMS templates vary across institutions and change over time. While PaisaLog uses tested regex patterns, automated parsing and categorization are provided on an "as-is" basis. Always verify important balances and entries against official bank statements.</li>
-        <li><strong>Backups &amp; Device Loss:</strong> Because all data is stored strictly on your device without cloud servers, uninstalling the app or losing your device without exporting a backup will permanently erase your local ledger. You are responsible for exporting and safeguarding your CSV/JSON backups.</li>
-        <li><strong>Limitation of Liability:</strong> To the maximum extent permitted by applicable law, the developer shall not be liable for any indirect, incidental, or consequential damages, missed alerts due to OS battery restrictions, or data loss arising from use of the app.</li>
-        <li><strong>Updates:</strong> We may release updates to support new Android versions, bank SMS formats, or features. Continued use after an update constitutes acceptance of the updated terms.</li>
-      </ol>
-    </section>
-
-    <!-- Support, Testing & Play Console Verification Info -->
-    <section id="support">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">Help, Reviewer Guide &amp; Developer Info</div>
-          <h2>Support, App Access &amp; FAQ</h2>
-        </div>
-        <a class="anchor-tag" href="#support">#support</a>
-      </div>
-
-      <div class="callout callout-amber">
-        <strong>For Google Play App Reviewers (No Login Required):</strong> All app features are immediately accessible without credentials. On devices or emulators without Indian bank SMS in the inbox, you can test the SMS extraction engine directly by tapping <strong>+ Add entry or paste SMS → Paste a bank / UPI SMS to auto-fill</strong> with the sample text below:
-      </div>
-
-      <div class="sample-box">Rs.249.00 debited from A/c XX4521 on 03-07-26 to VPA swiggy@icici (UPI Ref 6178812345). Avl Bal Rs.12,480.50</div>
-
-      <div class="grid-2">
-        <div class="mini-card">
-          <h4>Technical Specifications</h4>
-          <p>
-            <strong>Package:</strong> <code>com.utkarsh.paisalog</code><br />
-            <strong>Version:</strong> <code>1.0.0</code> (Build <code>3</code>)<br />
-            <strong>Min Android:</strong> Android 7.0 (API 24)<br />
-            <strong>Target Android:</strong> Android 16 (API 36)<br />
-            <strong>Architecture:</strong> Expo SDK 54 / React Native 0.81 (16 KB page-size aligned)
-          </p>
-        </div>
-        <div class="mini-card">
-          <h4>Developer &amp; Support Contact</h4>
-          <p>
-            <strong>Developer:</strong> Utkarsh Aggarwal<br />
-            <strong>Source Repository:</strong> <a href="https://github.com/utkarshcse2026/paisalog" target="_blank" rel="noopener noreferrer">github.com/utkarshcse2026/paisalog</a><br />
-            <strong>Bug Reports / Issues:</strong> <a href="https://github.com/utkarshcse2026/paisalog/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a><br />
-            <strong>Play Store Support:</strong> Available via the Developer Contact email listed on the Google Play Store app page.
-          </p>
+          <h2>Official App Privacy Policies</h2>
+          <p>Direct public privacy disclosures for Google Play Store listings.</p>
         </div>
       </div>
 
-      <h3>Frequently Asked Questions</h3>
-      <ul>
-        <li><strong>Does PaisaLog work if I deny SMS permission?</strong> Yes. You can log entries manually with the date stepper, paste individual bank SMS text, set monthly budgets, view Insights, and export/restore backups.</li>
-        <li><strong>Will background sync work when the app is closed?</strong> Android schedules periodic background fetch tasks (typically ~15+ minutes depending on OS battery optimization). Opening or pulling down on Home/Ledger also performs an immediate inbox scan.</li>
-        <li><strong>How do I move my data to a new phone?</strong> Open <strong>Settings → Export Backup (JSON)</strong>, save the file to Drive/storage, install PaisaLog on your new phone, and tap <strong>Settings → Restore Backup</strong>.</li>
-      </ul>
+      <article class="policyCard" id="autorush3d-privacy">
+        <h3>Privacy Policy — Auto Rush 3D</h3>
+        <div class="policyMeta">Package: com.utkarshagrawal.autorush3d · Effective Date: December 31, 2026 · Developer: Utkarsh Agrawal</div>
+        <ul>
+          <li><strong>No Personal Data Collected:</strong> Auto Rush 3D is an offline 3D arcade driving game. No sign-in, account creation, name, email, phone number, or location data is collected or transmitted.</li>
+          <li><strong>Local Storage Only:</strong> Game progress, coin wallet, unlocked rides, vehicle upgrades, stage stars, and run history with dates are saved strictly on your device using Android local storage (<code>AsyncStorage</code>).</li>
+          <li><strong>Sensors &amp; Permissions:</strong> Optional accelerometer tilt data is processed locally in real time purely for steering when Tilt mode is selected and is never recorded or shared. Vibration (<code>VIBRATE</code>) and audio are used solely for gameplay feedback. Camera, microphone, contacts, and external storage permissions are disabled.</li>
+          <li><strong>No Third-Party Trackers or Ads:</strong> This release contains zero advertising SDKs, zero analytics trackers, and sends zero data to external servers.</li>
+          <li><strong>Data Deletion &amp; Contact:</strong> Uninstalling the app or clearing app storage permanently deletes all local scores and save data. For privacy questions, contact the developer email listed on the Google Play Store listing.</li>
+        </ul>
+      </article>
+
+      <article class="policyCard" id="vibearcade-privacy">
+        <h3>Privacy Policy — Vibe Arcade</h3>
+        <div class="policyMeta">Package: com.utkarshagrawal.vibearcade · Effective Date: December 31, 2026</div>
+        <ul>
+          <li><strong>Offline Arcade Collection:</strong> Vibe Arcade stores mini-game high scores and achievements locally on your device. No personal information is collected or uploaded to external servers.</li>
+          <li><strong>No Ads or Trackers:</strong> Contains no third-party ad networks or behavioral tracking SDKs.</li>
+        </ul>
+      </article>
+
+      <article class="policyCard" id="paisalog-privacy">
+        <h3>Privacy Policy — PaisaLog</h3>
+        <div class="policyMeta">Package: com.utkarsh.paisalog · Effective Date: December 31, 2026</div>
+        <ul>
+          <li><strong>On-Device Financial Ledger:</strong> PaisaLog keeps all expense entries and optional transaction SMS parsing strictly on your device. Data is never sold or transmitted to third-party servers.</li>
+        </ul>
+      </article>
     </section>
   </main>
 
   <footer>
-    <span>© 2026 PaisaLog · Utkarsh Aggarwal · 100% On-Device Expense Passbook</span>
-    <span><a href="#privacy-policy" style="color: inherit;">Privacy Policy</a> · <a href="#terms" style="color: inherit;">Terms</a> · <a href="#data-safety" style="color: inherit;">Data Safety</a></span>
+    <div class="container">
+      © 2026 Utkarsh Agrawal · Built for fast static hosting (GitHub Pages / Netlify / Vercel) ·
+      <a href="https://github.com/utkarshcse2026/VibeArcadeApp" target="_blank" rel="noopener">Source Repository</a>
+    </div>
   </footer>
 
+  <!-- App Details Modal -->
+  <div id="appModalBackdrop" class="modalBackdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modalTop">
+        <div style="display:flex;gap:12px;align-items:center;">
+          <div id="mEmoji" class="appEmoji">🛺</div>
+          <div>
+            <h2 id="mTitle" style="font-size:1.35rem;font-weight:900;">App Name</h2>
+            <div id="mMeta" class="pkg">com.example.app · v1.0</div>
+          </div>
+        </div>
+        <button id="mClose" class="closeBtn" type="button">✕ Close</button>
+      </div>
+      <div class="detailGrid">
+        <div class="detailBox">
+          <h4>Function &amp; Overview</h4>
+          <p id="mSummary"></p>
+        </div>
+        <div class="detailBox">
+          <h4>Key Features</h4>
+          <ul id="mFeatures"></ul>
+        </div>
+        <div class="detailBox">
+          <h4>Links &amp; App URLs</h4>
+          <p><strong>App / Showcase URL:</strong><span id="mAppUrl" class="urlPill"></span></p>
+          <p style="margin-top:8px;"><strong>Source Repository:</strong><span id="mRepoUrl" class="urlPill"></span></p>
+          <p style="margin-top:8px;"><strong>Privacy Policy URL:</strong><span id="mPrivacyUrl" class="urlPill"></span></p>
+        </div>
+        <div class="detailBox">
+          <h4>Privacy Policy Summary</h4>
+          <p id="mPrivacySummary"></p>
+        </div>
+      </div>
+      <div class="modalActions">
+        <a id="mOpenPolicy" class="btn btnPrimary" href="#autorush3d-privacy">Read Full Privacy Policy</a>
+        <a id="mOpenRepo" class="btn btnGhost" href="https://github.com/utkarshcse2026/VibeArcadeApp" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // Lightweight active nav link highlighter on scroll
-    const links = Array.from(document.querySelectorAll("header nav a"));
-    const sections = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-    const updateActive = () => {
-      const y = window.scrollY + 110;
-      let current = sections[0];
-      for (const s of sections) {
-        if (s.offsetTop <= y) current = s;
+    const CREATIONS = [
+      {
+        id: 'autorush3d',
+        category: 'game',
+        emoji: '🛺',
+        name: 'Auto Rush 3D',
+        version: 'v1.4.0 (Build 5)',
+        packageId: 'com.utkarshagrawal.autorush3d',
+        status: 'Play Console Testing',
+        shortDesc: '3D endless & stage-based street racer featuring curved roads, live weather, rain, 5 vehicles, fuel management, and tilt/wheel controls.',
+        functionText: 'An offline 3D WebGL driving game built for Android where players steer an auto-rickshaw (plus unlockable Bike, Sedan, 4x4 SUV, and Golden Express) along winding S-curved streets, dodge moving traffic, grab red fuel jerrycans, collect coins, and clear progressive 800m–5,400m+ stages.',
+        features: [
+          '3 Procedural Maps: Neon Bazaar, Coastal Highway, Heritage Old Town with 256m winding curves',
+          'Live Night / Day / Sunny sky modes and Rain ON/OFF toggle with planar wet-road reflections',
+          'Hill Climb Racing progression: Fuel bar, Jerrycan refills, Multi-value coins (5/25/100/500), Stars, 4-part Garage Tuning',
+          '5 Vehicles unlocked by milestones & bought with coins (Rickshaw, Bike, Sedan, 4x4 SUV, Golden Express)',
+          'Customizable Controls: Gas & Reverse Pedals, Interactive Steering Wheel, Classic Arrows, and Gyro/Accelerometer Tilt',
+          'Fast 60 FPS mobile graphics mode + Local High Score Records with timestamps'
+        ],
+        repoUrl: 'https://github.com/utkarshcse2026/VibeArcadeApp/tree/autorush-3d',
+        privacyAnchor: '#autorush3d-privacy',
+        privacySummary: 'Collects zero personal data. High scores, coin wallet, upgrades, and stage stars are stored locally on the device via AsyncStorage. No ads or tracking SDKs.'
+      },
+      {
+        id: 'vibearcade',
+        category: 'game',
+        emoji: '🕹️',
+        name: 'Vibe Arcade',
+        version: 'v1.0.0 (Build 1)',
+        packageId: 'com.utkarshagrawal.vibearcade',
+        status: 'Published Repo',
+        shortDesc: 'All-in-one offline mini-game arcade hub packed with puzzle, reflex, and casual LAN challenge games.',
+        functionText: 'A multi-game Android arcade collection allowing quick offline play across curated 2D and arcade mini-games with local scoreboards and achievements.',
+        features: [
+          'Multiple bite-sized arcade & strategy mini-games in one app',
+          'Offline high-score tracking and unlockable achievements',
+          'Zero ads, instant launch, and lightweight mobile footprint'
+        ],
+        repoUrl: 'https://github.com/utkarshcse2026/VibeArcadeApp',
+        privacyAnchor: '#vibearcade-privacy',
+        privacySummary: 'Stores mini-game scores locally on your device only. Zero personal data collection, no accounts required, and no third-party analytics.'
+      },
+      {
+        id: 'paisalog',
+        category: 'app',
+        emoji: '💰',
+        name: 'PaisaLog',
+        version: 'v1.0.2 (Build 5)',
+        packageId: 'com.utkarsh.paisalog',
+        status: 'Android App',
+        shortDesc: 'Privacy-first offline personal expense tracker and smart SMS transaction ledger built for daily budgeting.',
+        functionText: 'Helps users log daily income and expenses cleanly offline on Android with optional local SMS parsing for bank alerts—keeping every rupee and record strictly on the device.',
+        features: [
+          'Clean daily, weekly, and monthly expense ledger',
+          'Optional on-device SMS parsing for transaction tracking',
+          '100% private offline storage with zero cloud uploads'
+        ],
+        repoUrl: 'https://github.com/utkarshcse2026/paisalog',
+        privacyAnchor: '#paisalog-privacy',
+        privacySummary: 'All expense logs and optional local SMS parses stay exclusively on your Android device. Nothing is transmitted or sold.'
       }
-      for (const a of links) {
-        a.classList.toggle("active", current && a.getAttribute("href") === "#" + current.id);
-      }
-    };
-    window.addEventListener("scroll", updateActive, { passive: true });
-    updateActive();
+    ];
+
+    const grid = document.getElementById('creationsGrid');
+    const chips = document.querySelectorAll('.chip');
+    const backdrop = document.getElementById('appModalBackdrop');
+
+    function baseUrl() {
+      return window.location.origin === 'null'
+        ? window.location.href.split('#')[0].split('?')[0]
+        : window.location.origin + window.location.pathname;
+    }
+
+    function openAppDetails(id) {
+      const app = CREATIONS.find((c) => c.id === id);
+      if (!app) return;
+      const rootUrl = baseUrl();
+      document.getElementById('mEmoji').textContent = app.emoji;
+      document.getElementById('mTitle').textContent = app.name + ' — ' + app.version;
+      document.getElementById('mMeta').textContent = app.packageId + ' · ' + app.status;
+      document.getElementById('mSummary').textContent = app.functionText;
+
+      const ul = document.getElementById('mFeatures');
+      ul.innerHTML = '';
+      app.features.forEach((f) => {
+        const li = document.createElement('li');
+        li.textContent = f;
+        ul.appendChild(li);
+      });
+
+      document.getElementById('mAppUrl').textContent = rootUrl + '?app=' + app.id;
+      document.getElementById('mRepoUrl').textContent = app.repoUrl;
+      document.getElementById('mPrivacyUrl').textContent = rootUrl + app.privacyAnchor;
+      document.getElementById('mPrivacySummary').textContent = app.privacySummary;
+
+      const polBtn = document.getElementById('mOpenPolicy');
+      polBtn.href = app.privacyAnchor;
+      polBtn.onclick = () => backdrop.classList.add('hidden');
+
+      document.getElementById('mOpenRepo').href = app.repoUrl;
+      backdrop.classList.remove('hidden');
+    }
+
+    function renderGrid(filter = 'all') {
+      grid.innerHTML = '';
+      CREATIONS.filter((c) => filter === 'all' || c.category === filter).forEach((app) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.tabIndex = 0;
+        card.innerHTML = `
+          <div class="cardTop">
+            <div class="appEmoji">${app.emoji}</div>
+            <span class="badge">${app.status}</span>
+          </div>
+          <div>
+            <h3>${app.name}</h3>
+            <div class="pkg">${app.packageId} · ${app.version}</div>
+          </div>
+          <p class="cardDesc">${app.shortDesc}</p>
+          <div class="cardFooter">
+            <span>View Details &amp; Privacy Policy</span>
+            <span>→</span>
+          </div>
+        `;
+        card.addEventListener('click', () => openAppDetails(app.id));
+        card.addEventListener('keydown', (e) => { if (e.key === 'Enter') openAppDetails(app.id); });
+        grid.appendChild(card);
+      });
+    }
+
+    chips.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        chips.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderGrid(btn.dataset.filter);
+      });
+    });
+
+    document.getElementById('mClose').addEventListener('click', () => backdrop.classList.add('hidden'));
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.classList.add('hidden'); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') backdrop.classList.add('hidden'); });
+
+    renderGrid('all');
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('app')) openAppDetails(params.get('app'));
   </script>
 </body>
 </html>
